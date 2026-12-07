@@ -1,15 +1,15 @@
-# Spaces
+# Leopard Spaces
 
-![Spaces: Leopard-style grid overview of each monitor's workspaces](preview.png)
+![Leopard Spaces: a grid overview of each monitor's workspaces](preview.png)
 
 A grid overview of your workspaces for Omarchy. Press a key and each monitor
 zooms out to a grid of its workspaces with every window drawn live, so you can
 see everything at once, jump to a workspace, or drag a window to another one.
 
-Spaces is my homage to Spaces from Mac OS X Leopard. I loved how one key
-spread every desktop out in a grid, and how you could just grab a window and
-drop it onto another one. Then Lion folded Spaces into Mission Control and the
-grid went away. I missed it, so I rebuilt it for Omarchy.
+Leopard Spaces is my homage to Spaces from Mac OS X Leopard. I loved how one
+key spread every desktop out in a grid, and how you could just grab a window
+and drop it onto another one. Then Lion folded Spaces into Mission Control and
+the grid went away. I missed it, so I rebuilt it for Omarchy.
 
 Spaces is an Omarchy shell plugin written in QML. The shell loads it once and
 keeps it running, and it works with what Omarchy already sets up: each
