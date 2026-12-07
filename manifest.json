@@ -5,10 +5,18 @@
   "version": "0.1.0",
   "author": "Douglas Soares de Andrade",
   "description": "A Leopard-style grid overview of each monitor's workspaces with live window previews, drag and drop, and keyboard navigation",
-  "kinds": ["overlay"],
+  "kinds": ["overlay", "bar-widget"],
   "keepLoaded": true,
   "entryPoints": {
-    "overlay": "Spaces.qml"
+    "overlay": "Spaces.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Spaces workspaces",
+    "description": "Omarchy's workspace numbers, one per cell of the Spaces grid",
+    "category": "Compositor",
+    "allowMultiple": false,
+    "defaultSection": "left"
   },
   "license": "MIT"
 }

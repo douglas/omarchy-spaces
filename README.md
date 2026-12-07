@@ -39,6 +39,8 @@ compiled Hyprland plugin can.
   animation when you have it turned on.
 - **Grid sizes:** 2x2, 3x3, 2x5, or 4 + 4 + 2 (three rows, the last one
   centred), which suits wide monitors best. See [Grid size](#grid-size).
+- **Bar widget (optional):** Omarchy's workspace numbers, one per grid cell
+  (4, 9 or 10) instead of five.
 
 ## Install
 
@@ -54,6 +56,33 @@ o.bind("CTRL + UP", "Spaces", hl.dsp.global("spaces:toggle"))
 
 `spaces:toggle` opens the grid on every monitor, or closes it.
 `spaces:toggle-cursor` opens it on the focused monitor only.
+
+### Bar widget (optional)
+
+Omarchy's workspaces widget shows five numbers. Spaces ships a copy of it
+that shows one per grid cell instead, and otherwise clicks, scrolls and
+shows the layout glyph the same way. Put it next to Omarchy's:
+
+```bash
+omarchy bar put io.github.douglas.spaces --after omarchy.workspaces
+```
+
+Then delete the `omarchy.workspaces` entry from the bar layout in
+`~/.config/omarchy/shell.json`, so the numbers show only once. Use one or
+the other, not both: they share Omarchy's layout refresh command.
+
+The copy is temporary. Omarchy's widget can't be told how many workspaces
+to show yet, and an open pull request adds that setting:
+[omacom/omarchy#15705](https://github.com/omacom/omarchy/pull/15705). Once
+it ships in an Omarchy release, Spaces drops its copy and this section
+becomes one command that sets Omarchy's own widget to the grid, for example:
+
+```bash
+omarchy bar set omarchy.workspaces persistent '[1,2,3,4,5,6,7,8,9]' --json
+```
+
+Until then, the copy only uses Omarchy's public shell modules, never its
+internal ones, and follows Omarchy's widget in every other way.
 
 ## Grid size
 
@@ -80,7 +109,8 @@ What the command does:
    and takes you there if your focused monitor was showing one of them. A
    bigger grid moves nothing.
 3. Redraws right away: the next time you open the grid it has the new size,
-   and a grid that is already open re-fits to it.
+   and a grid that is already open re-fits to it. The Spaces bar widget shows
+   the matching workspace numbers.
 
 It prints the new grid when it's done. If it can't change the grid, it
 prints why instead: a size it doesn't know, or a `spaces.json` that isn't
@@ -91,7 +121,7 @@ You can also set `rows` and `cols` in `spaces.json` with a text editor.
 Spaces picks up the change the same way (step 3), with two differences:
 
 - It moves no windows. Windows on workspaces past the grid stay where they
-  are; reach them with `Super + number`.
+  are; reach them with `Super + number`, and the bar widget still lists them.
 - Any `rows` and `cols` from 1 to 10 work. The grid still shows at most ten
   workspaces: with more spots than that, its last row is short and centred
   (4 rows of 3 shows 3 + 3 + 3 + 1), and rows that would stay empty are
