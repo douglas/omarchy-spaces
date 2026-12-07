@@ -18,6 +18,8 @@ Hyprland border colors and animations. It talks to Hyprland only through its
 public IPC and Lua config, so a Hyprland update doesn't break it the way a
 compiled Hyprland plugin can.
 
+https://github.com/user-attachments/assets/c73b9132-df48-4b18-8bf8-9765535c1f0c
+
 ## Features
 
 - A grid per monitor (3x3 by default) of that monitor's own workspaces.
